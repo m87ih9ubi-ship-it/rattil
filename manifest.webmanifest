@@ -1,0 +1,10 @@
+{
+  "name": "رَتِّل - القرآن الكريم",
+  "short_name": "رَتِّل",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6faf7",
+  "theme_color": "#245b42",
+  "description": "اقرأ القرآن الكريم واستمع إليه",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

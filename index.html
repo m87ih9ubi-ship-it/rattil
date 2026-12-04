@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6faf7" />
+  <meta name="description" content="رَتِّل — رفيقك لقراءة القرآن الكريم والاستماع إليه." />
+  <title>رَتِّل | القرآن الكريم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ratt il home">
+        <span class="brand-mark">رَ</span>
+        <span><strong>رَتِّل</strong><small>RATTIL</small></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="langBtn" aria-label="Change language">EN</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+          <span class="eyebrow" data-i18n="welcome">السَّلَامُ عَلَيْكُمْ</span>
+          <h1 data-i18n="heroTitle">اجعل للقرآن<br>نصيبًا من يومك</h1>
+          <p data-i18n="heroSub">اقرأ، استمع، وتدبّر في أجواء هادئة.</p>
+          <button class="primary-btn" id="continueBtn"><span>▶</span><span data-i18n="continue">تابع القراءة</span></button>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-moon"></div>
+          <div class="hero-mosque">۞</div>
+          <div class="hero-book"><span>﷽</span><i></i><i></i><i></i></div>
+        </div>
+      </section>
+
+      <section class="daily-verse">
+        <div class="verse-icon">۞</div>
+        <div class="verse-copy">
+          <span class="eyebrow" data-i18n="dailyVerse">آية اليوم</span>
+          <p>إِنَّ مَعَ الْعُسْرِ يُسْرًا</p>
+          <small>سورة الشرح · ٦</small>
+        </div>
+        <div class="verse-decoration" aria-hidden="true">۞</div>
+      </section>
+
+      <section class="quick-stats">
+        <div class="stat-card"><span class="stat-icon">☷</span><div><strong>114</strong><small data-i18n="surahs">سورة</small></div></div>
+        <div class="stat-card"><span class="stat-icon">۞</span><div><strong>30</strong><small data-i18n="juz">جزء</small></div></div>
+        <div class="stat-card"><span class="stat-icon">✧</span><div><strong>6236</strong><small data-i18n="ayahs">آية</small></div></div>
+      </section>
+
+      <section class="section-heading">
+        <div><span class="eyebrow" data-i18n="discover">اكتشف</span><h2 data-i18n="quranTitle">القرآن الكريم</h2></div>
+        <span class="section-note" data-i18n="114surahs">114 سورة</span>
+      </section>
+
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="ابحث عن سورة..." data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+      </div>
+
+      <section class="feature-strip" aria-label="مميزات رتل">
+        <div class="feature-tile"><span class="feature-art art-book">۞</span><strong data-i18n="featureRead">تدبّر واقرأ</strong><small data-i18n="featureReadSub">وردك اليومي بين يديك</small></div>
+        <div class="feature-tile"><span class="feature-art art-headphones">♫</span><strong data-i18n="featureListen">أنصت بقلبك</strong><small data-i18n="featureListenSub">تلاوات بأصوات مختلفة</small></div>
+        <div class="feature-tile"><span class="feature-art art-dua">✧</span><strong data-i18n="featureRemember">اذكر الله</strong><small data-i18n="featureRememberSub">أذكار وسبحة يومية</small></div>
+      </section>
+
+      <nav class="tabs" aria-label="Sections">
+        <button class="tab active" data-tab="surahs" data-i18n="surahsTab">السور</button>
+        <button class="tab" data-tab="bookmarks" data-i18n="bookmarksTab">المحفوظات</button>
+        <button class="tab" data-tab="azkar" data-i18n="azkarTab">الأذكار</button>
+        <button class="tab" data-tab="tasbeeh" data-i18n="tasbeehTab">السبحة</button>
+      </nav>
+
+      <section id="surahList" class="surah-list" aria-live="polite">
+        <div class="loading"><span class="spinner"></span><span data-i18n="loading">جارٍ تحميل السور...</span></div>
+      </section>
+      <section id="bookmarkList" class="surah-list hidden"></section>
+      <section id="azkarPanel" class="hidden"></section>
+      <section id="tasbeehPanel" class="hidden"></section>
+
+      <section id="reader" class="reader hidden">
+        <div class="reader-top">
+          <button class="back-btn" id="backBtn">← <span data-i18n="back">رجوع</span></button>
+          <button class="icon-btn" id="readerBookmark" title="Bookmark">☆</button>
+        </div>
+        <div class="surah-banner">
+          <span class="eyebrow" data-i18n="nowReading">أنت تقرأ الآن</span>
+          <h2 id="readerSurahName">الفاتحة</h2>
+          <p id="readerMeta"></p>
+          <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        </div>
+        <div class="reader-controls">
+          <label><span data-i18n="reciter">القارئ</span>
+            <select id="reciterSelect">
+              <option value="ar.alafasy">مشاري العفاسي</option>
+              <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+              <option value="ar.husary">محمود خليل الحصري</option>
+              <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            </select>
+          </label>
+          <button class="listen-btn" id="listenBtn">▶ <span data-i18n="listen">استمع للسورة</span></button>
+        </div>
+        <audio id="audioPlayer" controls preload="none"></audio>
+        <div class="translation-toggle">
+          <label><input type="checkbox" id="showTranslation" checked> <span data-i18n="showTranslation">عرض الترجمة الإنجليزية</span></label>
+          <label><input type="checkbox" id="showTafsir"> <span data-i18n="showTafsir">عرض تفسير الميسر</span></label>
+        </div>
+        <div id="ayahList" class="ayah-list"><div class="loading"><span class="spinner"></span></div></div>
+      </section>
+    </main>
+
+    <footer><span class="footer-mark">۞</span><p data-i18n="footer">اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا</p><small>RATTIL · رَتِّل</small></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
